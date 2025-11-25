@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Home - My Blog{% endblock %}
+{% block content %}
+  <h1>Latest posts</h1>
+  {% if query %}<p>Results for "{{ query }}"</p>{% endif %}
+  <div class="posts-grid">
+    {% for post in posts %}
+      <article class="post-card">
+        {% if post.featured_image %}
+          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+        {% endif %}
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        <p class="meta">{{ post.created_on|date:"M j, Y" }} • {{ post.author.username }}</p>
+        <p>{{ post.excerpt|default:post.content|truncatechars:150 }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}">Read more</a>
+      </article>
+    {% empty %}
+      <p>No posts yet — placeholder content here.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">&laquo; Prev</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

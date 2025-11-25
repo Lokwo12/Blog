@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Personal Blog</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/colors.css' %}">
+</head>
+<body>
+    {% include 'base.html' %}
+    
+    <header>
+        <h1>Welcome to My Personal Blog</h1>
+        <p>Your daily dose of insights and stories.</p>
+    </header>
+
+    <main>
+        <section class="featured-posts">
+            <h2>Featured Posts</h2>
+            <ul>
+                {% for post in featured_posts %}
+                    <li>
+                        <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+                        <p>{{ post.excerpt }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="about">
+            <h2>About Me</h2>
+            <p>Learn more about my journey and what inspires me to write.</p>
+            <a href="{% url 'about' %}">Read More</a>
+        </section>
+
+        <section class="contact">
+            <h2>Get in Touch</h2>
+            <p>If you have any questions or comments, feel free to reach out!</p>
+            <a href="{% url 'contact' %}">Contact Me</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; {{ current_year }} My Personal Blog. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://twitter.com/yourprofile">Twitter</a>
+            <a href="https://facebook.com/yourprofile">Facebook</a>
+            <a href="https://instagram.com/yourprofile">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

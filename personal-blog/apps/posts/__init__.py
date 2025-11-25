@@ -1,0 +1,1 @@
+# The file /personal-blog/personal-blog/apps/posts/__init__.py is intentionally left blank.

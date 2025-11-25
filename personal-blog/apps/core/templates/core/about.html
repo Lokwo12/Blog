@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Personal Blog</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>About Us</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li><a href="{% url 'posts:post_list' %}">Blog</a></li>
+                <li><a href="{% url 'contact:contact' %}">Contact</a></li>
+                <li><a href="{% url 'users:login' %}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Our Mission</h2>
+            <p>We aim to provide insightful articles and resources to help you navigate the world of blogging and personal development.</p>
+        </section>
+        <section>
+            <h2>Our Team</h2>
+            <p>Our team consists of passionate writers and developers dedicated to sharing knowledge and fostering a community of learners.</p>
+        </section>
+        <section>
+            <h2>Get in Touch</h2>
+            <p>If you have any questions or feedback, feel free to reach out through our <a href="{% url 'contact:contact' %}">contact form</a>.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; {{ current_year }} Personal Blog. All rights reserved.</p>
+        <ul>
+            <li><a href="{% url 'core:privacy_policy' %}">Privacy Policy</a></li>
+            <li><a href="{% url 'core:terms_of_service' %}">Terms of Service</a></li>
+            <li><a href="https://twitter.com/yourprofile">Twitter</a></li>
+            <li><a href="https://facebook.com/yourprofile">Facebook</a></li>
+        </ul>
+    </footer>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
